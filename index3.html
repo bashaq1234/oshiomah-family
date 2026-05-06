@@ -1,0 +1,1431 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Oshiomah Family</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1b5e20;
+    --green-mid: #2e7d32;
+    --green-light: #4caf50;
+    --green-pale: #e8f5e9;
+    --gold: #c9a84c;
+    --gold-light: #f0d98a;
+    --dark: #1a1a1a;
+    --white: #ffffff;
+    --gray: #f5f5f5;
+    --shadow: 0 8px 32px rgba(0,0,0,0.13);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--gray);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #2e7d32 60%, #388e3c 100%);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 70px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+  .logo-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.7rem;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  nav {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  nav a:hover, nav a.active {
+    color: var(--white);
+    background: rgba(255,255,255,0.15);
+  }
+  nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 50%; transform: translateX(-50%);
+    width: 20px; height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HOME ── */
+  .home-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* Hero + Slider */
+  .hero-area {}
+  .hero-banner {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    border-radius: 16px;
+    padding: 36px 32px 28px;
+    color: white;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner::before {
+    content: '🌿';
+    position: absolute;
+    top: -10px; right: -10px;
+    font-size: 120px;
+    opacity: 0.07;
+  }
+  .hero-banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .hero-banner h1 span { color: var(--gold-light); }
+  .hero-banner p {
+    font-size: 1rem;
+    opacity: 0.85;
+    font-weight: 300;
+    max-width: 480px;
+  }
+  .hero-divider {
+    width: 48px; height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin: 16px 0;
+  }
+/* Slider */
+  .slider-wrapper {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    position: relative;
+    background: #000;
+    height: 650px;
+  }
+  .slider-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.9s cubic-bezier(0.77,0,0.175,1);
+  }
+
+  .slide {
+    flex: 0 0 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide img {
+    width: 100%; 
+    height: auto;    
+    object-fit: cover;
+    transition: transform 20s linear;
+  }
+  .slide.active img { transform: scale(1.06); }
+  .slide-caption {
+    position: absolute;
+    bottom: 0; 
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white;
+    padding: 32px 24px 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+  }
+  .slider-dots {
+    position: absolute;
+    bottom: 12px; right: 16px;
+    display: flex; gap: 6px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .dot.active { background: var(--gold); transform: scale(1.3); }
+  .slider-arrows {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px;
+    pointer-events: none;
+  }
+  .arrow {
+    pointer-events: all;
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+    backdrop-filter: blur(4px);
+  }
+  .arrow:hover { background: rgba(255,255,255,0.35); }
+
+
+  /* Sidebar */
+  .sidebar {}
+  .news-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .news-card-header {
+    background: linear-gradient(135deg, var(--gold), #b8860b);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .news-card-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .news-badge {
+    background: white;
+    color: var(--gold);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-left: auto;
+  }
+  .news-list { padding: 8px 0; }
+  .news-item {
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .news-item:last-child { border-bottom: none; }
+  .news-item:hover { background: var(--green-pale); }
+  .news-date {
+    font-size: 0.7rem;
+    color: var(--green-mid);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .news-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .news-preview {
+    font-size: 0.78rem;
+    color: #666;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .read-more {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--green-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .read-more:hover { color: var(--gold); }
+
+  /* Stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-top: 3px solid var(--green-light);
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--green-dark);
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* ── NEWS PAGE ── */
+  .news-page-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+  }
+  .page-title-underline {
+    width: 56px; height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+  .full-news-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    border-left: 5px solid var(--green-light);
+    transition: transform 0.2s;
+  }
+  .full-news-card:hover { transform: translateY(-2px); }
+  .full-news-card .news-date { font-size: 0.78rem; margin-bottom: 8px; }
+  .full-news-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+  }
+  .full-news-card p { font-size: 0.95rem; color: #444; line-height: 1.7; }
+
+  /* ── FAMILY TREE PAGE ── */
+  .family-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  .family-intro {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    color: white;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+  }
+  .family-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .family-intro p { font-size: 0.95rem; opacity: 0.85; }
+  .branches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 32px;
+  }
+  .branch-pill {
+    background: white;
+    border: 2px solid var(--green-light);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--green-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .branch-pill span { color: var(--gold); font-size: 1.1rem; }
+  .branch-pill {
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.4,0,0.2,1);
+    user-select: none;
+  }
+  .branch-pill:hover {
+    background: var(--green-mid);
+    color: white;
+    border-color: var(--green-mid);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(46,125,50,0.18);
+  }
+  .branch-pill:hover span { color: var(--gold-light); }
+  .branch-pill.highlighted {
+    background: var(--green-dark);
+    color: white;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.35), 0 6px 20px rgba(27,94,32,0.22);
+  }
+  .branch-pill.highlighted span { color: var(--gold-light); }
+  .family-branch {
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .family-branch.flash-highlight {
+    box-shadow: 0 0 0 3px var(--gold), 0 8px 32px rgba(27,94,32,0.18);
+    transform: scale(1.012);
+  }
+  .family-branch {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .branch-header {
+    background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
+    color: white;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .branch-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .branch-header-icon {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .branch-body {
+    padding: 20px 24px;
+  }
+  .branch-desc {
+    font-size: 0.88rem;
+    color: #666;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+  .member-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .member-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--dark);
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--green-pale);
+  }
+  .member-list li::before {
+    content: '👤';
+    font-size: 0.85rem;
+  }
+  .sub-list {
+    margin-top: 10px;
+    padding-left: 18px;
+    border-left: 2px solid var(--green-light);
+  }
+  .sub-list li {
+    background: #f9f9f9;
+    color: #555;
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+  .sub-list li::before { content: '↳'; font-size: 0.85rem; }
+
+  /* ── CONTACT PAGE ── */
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  .contact-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .contact-card-top {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    padding: 36px 40px;
+    color: white;
+  }
+  .contact-card-top h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .contact-card-top p { opacity: 0.8; font-size: 0.95rem; }
+  .contact-items {
+    padding: 32px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--green-pale);
+    border: 1px solid #c8e6c9;
+  }
+  .contact-icon {
+    width: 46px; height: 46px;
+    background: var(--green-mid);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .contact-label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+  .contact-value { font-size: 1rem; font-weight: 700; color: var(--green-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 24px;
+    font-size: 0.85rem;
+    margin-top: 40px;
+  }
+  footer strong { color: var(--gold-light); }
+
+  /* ── FEEDBACK PAGE ── */
+  .feedback-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  .feedback-header-banner {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    color: white;
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .feedback-header-banner::before {
+    content: '💬';
+    position: absolute; top: -10px; right: -10px;
+    font-size: 110px; opacity: 0.07;
+  }
+  .feedback-header-icon {
+    font-size: 2.5rem; margin-bottom: 12px;
+  }
+  .feedback-header-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900;
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .feedback-header-banner p {
+    font-size: 0.95rem; opacity: 0.85; max-width: 500px; margin: 0 auto;
+  }
+  .feedback-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 32px 36px;
+    margin-bottom: 28px;
+  }
+  .feedback-form-group { margin-bottom: 22px; }
+  .feedback-label {
+    display: block;
+    font-size: 0.8rem; font-weight: 700;
+    color: #555; text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .feedback-input {
+    width: 100%; padding: 12px 16px;
+    border: 2px solid #e0e0e0; border-radius: 12px;
+    font-size: 0.95rem; font-family: 'Lato', sans-serif;
+    color: var(--dark); outline: none;
+    transition: border-color 0.2s;
+    background: #fafafa;
+  }
+  .feedback-input:focus { border-color: var(--green-light); background: white; }
+  .feedback-textarea {
+    min-height: 200px; resize: vertical; line-height: 1.65;
+  }
+  .feedback-counter {
+    text-align: right; font-size: 0.75rem;
+    color: #aaa; margin-top: 6px;
+  }
+  .feedback-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fb-tag {
+    padding: 7px 16px; border-radius: 20px;
+    border: 2px solid #e0e0e0; background: white;
+    font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    color: #666; transition: all 0.2s;
+  }
+  .fb-tag:hover { border-color: var(--green-light); color: var(--green-dark); }
+  .fb-tag.active {
+    background: var(--green-mid); color: white;
+    border-color: var(--green-mid);
+  }
+  .feedback-stars { display: flex; gap: 6px; margin-top: 4px; }
+  .fb-star {
+    font-size: 2rem; color: #ddd; cursor: pointer;
+    transition: color 0.15s, transform 0.15s;
+    line-height: 1;
+  }
+  .fb-star:hover, .fb-star.active { color: var(--gold); transform: scale(1.15); }
+  .feedback-actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+  .feedback-btn {
+    flex: 1; padding: 14px 20px; border: none; border-radius: 12px;
+    font-size: 0.95rem; font-weight: 700; font-family: 'Lato', sans-serif;
+    cursor: pointer; transition: opacity 0.2s;
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    color: white;
+  }
+  .feedback-btn:hover { opacity: 0.88; }
+  .feedback-btn-clear {
+    flex: 0; padding: 14px 24px;
+    background: #f0f0f0; color: #666;
+  }
+  .feedback-success {
+    display: none; margin-top: 18px;
+    background: var(--green-pale); border: 1px solid #c8e6c9;
+    color: var(--green-dark); border-radius: 12px;
+    padding: 14px 18px; font-size: 0.92rem; font-weight: 600;
+  }
+  .feedback-wall-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--green-dark); margin-bottom: 16px;
+  }
+  .feedback-wall { display: flex; flex-direction: column; gap: 14px; }
+  .fb-empty { color: #bbb; font-style: italic; font-size: 0.9rem; padding: 20px 0; }
+  .fb-post {
+    background: white; border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    padding: 18px 22px;
+    border-left: 4px solid var(--green-light);
+    animation: fadeInUp 0.4s ease;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fb-post-meta {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .fb-post-name { font-weight: 700; font-size: 0.9rem; color: var(--green-dark); }
+  .fb-post-branch { font-size: 0.75rem; color: #999; }
+  .fb-post-tag {
+    background: var(--green-pale); color: var(--green-mid);
+    font-size: 0.7rem; font-weight: 700; padding: 2px 10px;
+    border-radius: 20px; letter-spacing: 0.5px;
+  }
+  .fb-post-stars { color: var(--gold); font-size: 0.85rem; margin-left: auto; }
+  .fb-post-text { font-size: 0.9rem; color: #444; line-height: 1.65; }
+  .fb-post-date { font-size: 0.72rem; color: #bbb; margin-top: 8px; }
+
+  /* ── RESPONSIVE ── */
+
+  @media (max-width: 900px) {
+    .home-layout { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+    .news-card { max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    .header-inner { padding: 0 16px; }
+    .logo-text { font-size: 1rem; }
+    nav { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: var(--green-dark); padding: 12px; gap: 2px; z-index: 999; }
+    nav.open { display: flex; }
+    nav a { width: 100%; text-align: center; padding: 12px; }
+    .hamburger { display: flex; }
+    .stats-bar { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-card { padding: 14px 10px; }
+    .stat-number { font-size: 1.4rem; }
+    .hero-banner h1 { font-size: 1.4rem; }
+    .full-news-card { padding: 20px 18px; }
+    .contact-card-top, .contact-items { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🌿</div>
+      <div>
+        <div class="logo-text">Oshiomah Family</div>
+        <div class="logo-sub">Love &amp; Unity</div>
+      </div>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+    <nav id="main-nav">
+      <a href="#" class="active" id="nav-home" onclick="showPage('home',this)">Home</a>
+      <a href="#" id="nav-family" onclick="showPage('family',this)">Family Tree</a>
+      <a href="#" id="nav-news" onclick="showPage('news',this)">News</a>
+      <a href="#" id="nav-contact" onclick="showPage('contact',this)">Contact</a>
+      <a href="#" id="nav-feedback" onclick="showPage('feedback',this)">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div class="page active" id="page-home">
+  <div class="home-layout">
+    <!-- Left: Hero + Slider + Stats -->
+    <div class="hero-area">
+      <div class="hero-banner">
+        <div style="font-size:0.78rem;color:var(--gold-light);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:8px;">Welcome to Our Family Home</div>
+        <h1>Oshiomah Family: <h2>🕋 Located at Iyano Quaters, Jattu-Ikpe Uzairue, Etsake West LGA,  Edo State.</h2><br><span>Love, Unity &amp; Heritage</span></h1>
+        <div class="hero-divider"></div>
+        <p>Celebrating the bonds that connect generations, honour our ancestors, and build our future together.</p>
+      </div>
+
+      <!-- Image Slider -->
+      <div class="slider-wrapper">
+        <div class="slider-track" id="sliderTrack">
+          <div class="slide active">
+            <img id="slide-img-1" src="images(1).png" alt="Palm Fruits - Family Harvest">
+            <div class="slide-caption">🌴 The fruits of our roots — symbols of abundance and heritage</div>
+          </div>
+          <div class="slide">
+            <img id="slide-img-2" src="images(2).png" alt="Palm Plantation - Family Land">
+            <div class="slide-caption">🌿 Our ancestral land — where our story began and continues</div>
+          </div>
+          <div class="slide">
+            <img id="slide-img-3" src="bash.png" alt="Papa - The Umbrella">
+            <div class="slide-caption">🌿 Our Patriarch — where our story began and continues</div>
+          </div>
+        </div>
+        <div class="slider-arrows">
+          <button class="arrow" onclick="prevSlide()">&#8592;</button>
+          <button class="arrow" onclick="nextSlide()">&#8594;</button>
+        </div>
+        <div class="slider-dots" id="sliderDots">
+          <div class="dot active" onclick="goToSlide(0)"></div>
+          <div class="dot" onclick="goToSlide(1)"></div>
+          <div class="dot" onclick="goToSlide(2)"></div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-number">9</div>
+          <div class="stat-label">Family Branches</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Members</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Generations</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: News Sidebar -->
+    <div class="sidebar">
+      <div class="news-card">
+        <div class="news-card-header">
+          <span style="font-size:1.2rem;">📰</span>
+          <h3>Family News</h3>
+          <span class="news-badge">Live</span>
+        </div>
+        <div class="news-list">
+          <div class="news-item" onclick="goToNewsItem(0)">
+            <div class="news-date">📅 April 27, 2026</div>
+            <div class="news-title">Celebration: Today's Guest of Honour</div>
+            <div class="news-preview">Today, our distinguished guest who is celebrating a milestone birthday joins the Oshiomah family for a grand gathering...</div>
+            <span class="read-more">Read more →</span>
+          </div>
+          <div class="news-item" onclick="goToNewsItem(1)">
+            <div class="news-date">📅 April 20, 2026</div>
+            <div class="news-title">New Addition to the Omodibo Branch</div>
+            <div class="news-preview">The Idris Omodibo family is overjoyed to announce the birth of a baby boy, bringing fresh joy to the entire family...</div>
+            <span class="read-more">Read more →</span>
+          </div>
+          <div class="news-item" onclick="goToNewsItem(2)">
+            <div class="news-date">📅 April 10, 2026</div>
+            <div class="news-title">Annual Family Reunion — Save the Date</div>
+            <div class="news-preview">Plans are underway for the grand Oshiomah Family Annual Reunion. All branches are expected to attend...</div>
+            <span class="read-more">Read more →</span>
+          </div>
+          <div class="news-item" onclick="goToNewsItem(3)">
+            <div class="news-date">📅 March 30, 2026</div>
+            <div class="news-title">Chief Imam of Uzairue Leads Friday Prayer</div>
+            <div class="news-preview">Muhammad Abdullahi Shuaibu, Chief Imam of Uzairue and proud son of the Oshiomah family, led a special Friday prayer...</div>
+            <span class="read-more">Read more →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ NEWS PAGE ══════════ -->
+<div class="page" id="page-news">
+  <div class="news-page-inner">
+    <div class="page-title">Family News</div>
+    <div class="page-title-underline"></div>
+
+    <div class="full-news-card" id="news-0">
+      <div class="news-date">📅 April 27, 2026</div>
+      <h3>🎉 Celebration: Today's Guest of Honour</h3>
+      <p>Today, our distinguished guest who is celebrating a milestone birthday joins the Oshiomah family for a grand gathering at the family compound. The festivities include traditional dances, a communal feast, and the recitation of special prayers led by the Chief Imam. Family members from all nine branches are in attendance to honour this joyous occasion. We pray for continued blessings, good health, and long life upon our guest and the entire Oshiomah family.</p>
+    </div>
+
+    <div class="full-news-card" id="news-1">
+      <div class="news-date">📅 April 20, 2026</div>
+      <h3>👶 New Addition to the Omodibo Branch</h3>
+      <p>The Idris Omodibo family is overjoyed to announce the birth of a healthy baby boy, bringing fresh joy and laughter to the entire Oshiomah family. The naming ceremony will be held next Friday at the family compound. All family members are warmly invited to come and celebrate this beautiful new life. May the child grow in wisdom, strength, and the values of the Oshiomah family.</p>
+    </div>
+
+    <div class="full-news-card" id="news-2">
+      <div class="news-date">📅 April 10, 2026</div>
+      <h3>🏡 Annual Family Reunion — Save the Date</h3>
+      <p>Plans are well underway for the grand Oshiomah Family Annual Reunion scheduled for June 2026. All nine family branches are expected to participate in what promises to be the largest gathering yet. Activities will include a family history presentation, cultural performances, a group photograph, and a special tribute to our elders. A planning committee has been formed and a circular will be distributed to all family heads.</p>
+    </div>
+
+    <div class="full-news-card" id="news-3">
+      <div class="news-date">📅 March 30, 2026</div>
+      <h3>🕌 Chief Imam of Uzairue Leads Friday Prayer</h3>
+      <p>Muhammad Abdullahi Shuaibu, the Chief Imam of Uzairue and a proud son of the Oshiomah family, led a special Friday Jumat prayer at the central mosque. His sermon, which focused on family unity and gratitude, was well received by the congregation. The Oshiomah family expresses pride and gratitude for his continued spiritual leadership in the community.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FAMILY TREE PAGE ══════════ -->
+<div class="page" id="page-family">
+  <div class="family-inner">
+    <div class="family-intro">
+      <h2>Family Tree of Afe Omatsue</h2>
+      <p>The Oshiomah family traces its roots to Afe Omatsue, from whom nine great family branches emerged. Each branch carries a unique legacy of heritage, faith, and community.</p>
+    </div>
+
+    <div class="page-title" style="font-size:1.2rem;margin-bottom:12px;color:var(--green-dark);">The Nine Branches</div>
+    <div class="branches-grid" style="margin-bottom:28px;">
+      <div class="branch-pill" id="pill-egele" onclick="scrollToBranch('branch-egele','pill-egele')"><span>🌿</span>Afe Egele Family</div>
+      <div class="branch-pill" id="pill-oshiomah" onclick="scrollToBranch('branch-oshiomah','pill-oshiomah')"><span>🌿</span>Afe Oshiomah Family</div>
+      <div class="branch-pill" id="pill-idaro" onclick="scrollToBranch('branch-idaro','pill-idaro')"><span>🌿</span>Afe Idaro Family</div>
+      <div class="branch-pill" id="pill-unioya" onclick="scrollToBranch('branch-unioya','pill-unioya')"><span>🌿</span>Afe Unioya Family</div>
+      <div class="branch-pill" id="pill-anojion" onclick="scrollToBranch('branch-anojion','pill-anojion')"><span>🌿</span>Afe Anojion Family</div>
+      <div class="branch-pill" id="pill-oyarebu" onclick="scrollToBranch('branch-oyarebu','pill-oyarebu')"><span>🌿</span>Afe Oyarebu Family</div>
+      <div class="branch-pill" id="pill-momodu" onclick="scrollToBranch('branch-momodu','pill-momodu')"><span>🌿</span>Afe Momodu Igbo Family</div>
+      <div class="branch-pill" id="pill-oboh" onclick="scrollToBranch('branch-oboh','pill-oboh')"><span>🌿</span>Afe Oboh Family</div>
+      <div class="branch-pill" id="pill-owoniba" onclick="scrollToBranch('branch-owoniba','pill-owoniba')"><span>🌿</span>Afe Owoniba Family</div>
+    </div>
+
+    <div class="family-branch" id="branch-egele">
+      <div class="branch-header"><div class="branch-header-icon">🌿</div><h3>Egele Children</h3></div>
+      <div class="branch-body">
+        <p class="branch-desc">The head of Egele family was Pa Saliu Okhukpe.</p>
+        <ul class="member-list">
+          <li>Saliu Baba Egele</li>
+          <li>Saliu Osumah Egele</li>
+          <li>Saliu Macaulay Egele</li>
+          <li>Saliu M.A Egele</li>
+          <li>Saliu Sisi Egele</li>
+          <li>Saliu Emosi Egele</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="family-branch" id="branch-oshiomah">
+      <div class="branch-header"><div class="branch-header-icon">🌿</div><h3>Oshiomah Children</h3></div>
+      <div class="branch-body">
+        <ul class="member-list">
+          <li>Muhammed (Imhogieme)</li>
+          <li>Shuaibu (Bighi)</li>
+          <li>Oboh</li>
+          <li>Isah</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="family-branch" id="branch-idaro">
+      <div class="branch-header"><div class="branch-header-icon">🌿</div><h3>Afe Idaro Children</h3></div>
+      <div class="branch-body">
+        <ul class="member-list">
+          <li>Imoesi Idaro</li>
+          <li>Saliu Osumah Egele</li>
+          <li>Kabiru (Kebidu) Idaro</li>
+          <li>Abdullah Idaro</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="family-branch" id="branch-unioya">
+      <div class="branch-header"><div class="branch-header-icon">🌿</div><h3>Afe Unioya (Omodibo) Children</h3></div>
+      <div class="branch-body">
+        <p class="branch-desc">Unioya is popularly known as Omodibo.</p>
+        <ul class="member-list">
+          <li>Idris Omodibo AKA D King</li>
+          <li>Haruna Omodibo</li>
+          <li>Alhaji Yakubu Omodibo</li>
+          <li>Yunus Omodibo AKA Iguga</li>
+          <li>Y.D Omodibo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="family-branch" id="branch-anojion">
+      <div class="branch-header"><div class="branch-header-icon">🌿</div><h3>Afe Anojion Children</h3></div>
+      <div class="branch-body">
+        <ul class="member-list">
+          <li>Agbegi Anojion</li>
+          <li>Malaja Anojion</li>
+          <li>Isah Anojion</li>
+          <li>Attahiru Anojion</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="family-branch" id="branch-oyarebu">
+      <div class="branch-header"><div class="branch-header-icon">🌿</div><h3>Afe Oyarebu Children</h3></div>
+      <div class="branch-body">
+        <p class="branch-desc">Ede was the first son of Oyarebu.</p>
+        <ul class="member-list">
+          <li>Alhaji Saliu AKA Alh. Katsina</li>
+          <li>Nasiru Ede</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="family-branch" id="branch-momodu">
+      <div class="branch-header"><div class="branch-header-icon">🌿</div><h3>Afe Momodu Igboh Children</h3></div>
+      <div class="branch-body">
+        <ul class="member-list">
+          <li>Abdul Rahman Momodu (Daudu 1)</li>
+          <li>Abu Momodu Igbo</li>
+          <li>Haruna Momodu Igboh</li>
+          <li>Ibrahim Momodu Igboh</li>
+          <li>Alhassan (Amo) Momodu Igboh</li>
+          <li>Igemhe Momodu Igboh</li>
+          <li>Nurudeen MUM Momodu Igboh</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="family-branch" id="branch-oshiomah-shuaibu">
+      <div class="branch-header"><div class="branch-header-icon">🌿</div><h3>Alhaji Shuaibu (Bighi) Oshiomah — Children &amp; Grandchildren</h3></div>
+      <div class="branch-body">
+        <ul class="member-list">
+          <li>Alhaji Abdullahi Shuaibu Oshiomah
+            <ul class="sub-list" style="list-style:none;margin-top:8px;">
+              <li>Muhammad Abdullahi Shuaibu (Chief Imam of Uzairue)</li>
+              <li>Suleiman Abdullahi Shuaibu (Late)</li>
+              <li>Jemilat Abdullahi Shuaibu </li>
+               <li>Ahmedu Bello Abdullahi Shuaibu</li>
+                <li>Segiru Abdullahi Shuaibu </li>
+                 <li>Maryam Abdullahi Shuaibu </li>
+                 <li>Habeeb Abdullahi Shuaibu </li>
+                 <li>Atiku Abdullahi Shuaibu </li>
+                  <li>Yauza Abdullahi Shuaibu</li>
+                   <li>Sanusi Abdullahi Shuaibu </li>
+                   <li>Sarata Abdullahi Shuaibu</li>
+                   <li>Awalu Abdullahi Shuaibu </li>
+                    <li>Mahdi Abdullahi Shuaibu (Late)</li>
+                    <li>Haulatu Abdullahi Shuaibu</li>
+                    <li>Maryam (Omomoh)Abdullahi Shuaibu (Late)</li>
+                     <li>Zaynab Abdullahi Shuaibu</li>
+            </ul>
+          </li>
+          <li>Alhaji Ibrahim Shuaibu
+            <ul class="sub-list" style="list-style:none;margin-top:8px;">
+              <li>Salisu Ibrahim Shuaibu</li>
+              <li>Rabiu Ibrahim Shuaibu (Late)</li>
+              <li>Rabiat Ibrahim Shuaibu </li>
+               <li>Mu'awiyyah Ibrahim Shuaibu</li>
+                <li>Aisha Ibrahim Shuaibu </li>
+                 <li>Rakiya Ibrahim Shuaibu (Late) </li>
+                 <li>Maryam Ibrahim Shuaibu </li>
+                 <li>Sadiyya Ibrahim Shuaibu </li>
+                  <li>Abdullahi Ibrahim Shuaibu</li>
+                   
+            </ul>
+          </li>
+          <li>Alhaji Kassim Shuaibu
+           <ul class="sub-list" style="list-style:none;margin-top:8px;">
+              <li>Abdul Maalik Shaibu</li>
+              <li>Yusuf  Shaibu (YOS) (Late)</li>
+              <li>Aminu Shaibu </li>
+               <li>Mohammed  Shaibu (MOS)</li>
+                <li>Abubakar Shaibu </li>
+                 <li>Osi Shuaib Shaibu </li>
+                 <li>Jamilah Shaibu </li>
+                 <li>AbdulAzeez Shaibu </li>
+                  <li>Khadizah Shaibu (late)</li>
+                   
+            </ul>
+          </li>
+          <li>Zibiri Shuaibu</li>
+          <li>Alhaji Isah Shuaibu
+            <ul class="sub-list" style="list-style:none;margin-top:8px;">
+              <li>Alhajia Ketimu (Ummul kuthum) Isah Shuaibu</li>
+              <li>Muhammad Lawal Isah Shuaibu (MLS)</li>
+              <li>Sanni Isah Shuaibu (Poropo - late) </li>
+               <li>Salisu Isah  Shuaibu (Mimsa - late)</li>
+                <li>Dr. Rashedat Isah Shuaibu </li>
+                 <li>Sirajudeen Isah Shuaibu </li>
+                 <li>Bar Kuburat Isah  Shuaibu (Late) </li>
+                 <li>sekeenah Isah Shuaibu (Late)</li>
+                  <li> Abbass Isah Shuaibu</li>
+                   <li>Tasiu Isah  Shuaibu </li>
+                   <li>Nurein Isah  Shuaibu</li>
+                   <li>Kareem Isah Shuaibu </li>
+                    <li>Bar Abdul Ganiy Isah Shuaibu </li>
+                    <li>Hafsat Isah Shuaibu</li>
+                    <li>Fadillah Isah Shuaibu (Late)</li>
+                     <li>Fadlullah Isah </li>
+                     <li>Shemau Isah Shuaibu </li>
+                    <liUmmul Khair Isah Shuaibu </li>
+                    <li>Ma'aruf Isah Shuaibu</li>
+                    <li>Bukhari Isah Shuaibu </li>
+                     <li>Aminat Isah Shuaibu </li>
+                    <li>Maimunah Isah Shuaibu </li>
+                    <li>Munirah Isah Shuaibu </li>
+                    <li>Semirah Isah Shuaibu</li>
+                    <li>Kamil Isah Shuaibu (Late)</li>
+                     <li>Mustapha Isah Shuaibu </li>
+                      <li>Jamaluddeen Isah Shuaibu </li>
+            </ul>
+          </li>
+          <li>Alhaji Ahmed Shuaibu
+           <ul class="sub-list" style="list-style:none;margin-top:8px;">
+              <li>Aisah Ahmed Shuaibu</li>
+              <li>Suffiyyan Ahmed  Shuaibu (Late)</li>
+              <li>Saadatu Ahmed Shuaibu (Late)</li>
+               <li>Munir Ahmed  Shuaibu (Late)</li>
+                <li>Musa Ahmed  Shuaibu </li>
+                 <li>Khalil Ahmed Shuaibu (Late) </li>
+                 <li>Rabiat Ahmed Shuaibu </li>
+                 <li>Latifat Ahmed Shuaibu </li>
+                  <li>Salman Ahmed  Shuaibu (Late)</li>
+                   <li>Umaymay Ahmed  Shuaibu </li>
+                 <li>Bashir Ahmed Shuaibu (Late) </li>
+                 <li> Arazimu Ahmed Shuaibu </li>
+                 <li>Abdullah malemi  Ahmed Shuaibu </li>
+                  <li>Nana Ahmed  Shuaibu (Late)</li>
+                    <li> Habeeba Ahmed Shuaibu </li>
+                 <li>Mukhtar   Ahmed Shuaibu  (late)</li>
+                  <li>Suwaybah Ahmed Shuaibu </li>
+                  <li>Sakeena Ahmed  Shuaibu </li>
+                   
+            </ul>
+          </li>
+          <li>Hajia Halimah Shuaibu
+              <ul class="sub-list" style="list-style:none;margin-top:8px;">
+              <li>Bekisu Danladi</li>
+              <li>Habibat Danladi</li>
+              <li>Salisu Danladi</li>
+              <li>Munirah Danladi</li>
+                   
+            </ul>
+
+          <li>Hajia Habeebah Shuaibu</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ CONTACT PAGE ══════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-inner">
+    <div class="contact-card">
+      <div class="contact-card-top">
+        <h2>Get In Touch</h2>
+        <p>For inquiries, family matters, or to reach out to the Oshiomah family committee, use the details below.</p>
+      </div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email Address</div>
+            <div class="contact-value">oshiofamily@example.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone Number</div>
+            <div class="contact-value">+234 08113443832</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🏠</div>
+          <div>
+            <div class="contact-label">Family Compound</div>
+            <div class="contact-value">Family Compound, Family Street, City</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FEEDBACK PAGE ══════════ -->
+<div class="page" id="page-feedback">
+  <div class="feedback-inner">
+    <div class="feedback-header-banner">
+      <div class="feedback-header-icon">💬</div>
+      <h2>Your Feedback Can Make Us Serve You Better</h2>
+      <p>We value every voice in the Oshiomah family. Share your thoughts, suggestions, or concerns and help us grow together.</p>
+    </div>
+
+    <div class="feedback-card">
+      <div class="feedback-form-group">
+        <label class="feedback-label">Your Name <span style="color:#888;font-weight:400;">(optional)</span></label>
+        <input class="feedback-input" id="fb-name" type="text" placeholder="e.g. Alhaji Kassim Shuaibu">
+      </div>
+      <div class="feedback-form-group">
+        <label class="feedback-label">Family Branch <span style="color:#888;font-weight:400;">(optional)</span></label>
+        <select class="feedback-input" id="fb-branch">
+          <option value="">— Select your branch —</option>
+          <option>Afe Egele Family</option>
+          <option>Afe Oshiomah Family</option>
+          <option>Afe Idaro Family</option>
+          <option>Afe Unioya Family</option>
+          <option>Afe Anojion Family</option>
+          <option>Afe Oyarebu Family</option>
+          <option>Afe Momodu Igbo Family</option>
+          <option>Afe Oboh Family</option>
+          <option>Afe Owoniba Family</option>
+        </select>
+      </div>
+      <div class="feedback-form-group">
+        <label class="feedback-label">Category</label>
+        <div class="feedback-tags" id="fb-tags">
+          <span class="fb-tag active" onclick="selectTag(this)">💡 Suggestion</span>
+          <span class="fb-tag" onclick="selectTag(this)">🙏 Appreciation</span>
+          <span class="fb-tag" onclick="selectTag(this)">⚠️ Concern</span>
+          <span class="fb-tag" onclick="selectTag(this)">📢 Announcement</span>
+          <span class="fb-tag" onclick="selectTag(this)">❓ Question</span>
+        </div>
+      </div>
+      <div class="feedback-form-group">
+        <label class="feedback-label">Your Feedback</label>
+        <textarea class="feedback-input feedback-textarea" id="fb-message" maxlength="3600" placeholder="Write your feedback here... (up to 600 words)" oninput="updateWordCount(this)"></textarea>
+        <div class="feedback-counter">
+          <span id="fb-word-count">0</span> / 600 words &nbsp;|&nbsp; <span id="fb-char-count">0</span> / 3600 characters
+        </div>
+      </div>
+      <div class="feedback-form-group">
+        <label class="feedback-label">How would you rate your experience?</label>
+        <div class="feedback-stars" id="fb-stars">
+          <span class="fb-star" onclick="rateStar(1)">★</span>
+          <span class="fb-star" onclick="rateStar(2)">★</span>
+          <span class="fb-star" onclick="rateStar(3)">★</span>
+          <span class="fb-star" onclick="rateStar(4)">★</span>
+          <span class="fb-star" onclick="rateStar(5)">★</span>
+        </div>
+        <div id="fb-star-label" style="font-size:0.82rem;color:#888;margin-top:6px;"></div>
+      </div>
+      <div class="feedback-actions">
+        <button class="feedback-btn" onclick="submitFeedback()">📨 Submit Feedback</button>
+        <button class="feedback-btn feedback-btn-clear" onclick="clearFeedback()">Clear</button>
+      </div>
+      <div class="feedback-success" id="fb-success">
+        ✅ Thank you! Your feedback has been received. The Oshiomah family committee appreciates your voice.
+      </div>
+    </div>
+
+    <!-- Submitted Feedback Wall -->
+    <div class="feedback-wall-title">📋 Family Feedback Board</div>
+    <div class="feedback-wall" id="feedback-wall">
+      <div class="fb-empty">No feedback submitted yet. Be the first to share your thoughts!</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 <strong>Oshiomah Family</strong>. All rights reserved. &nbsp;|&nbsp; Designed with ❤️ for Love &amp; Unity
+</footer>
+
+<script>
+
+  // ── Feedback state ──
+  let selectedStar = 0;
+
+  function updateWordCount(textarea) {
+    const text = textarea.value.trim();
+    const words = text === '' ? 0 : text.split(/\s+/).length;
+    document.getElementById('fb-word-count').textContent = words;
+    document.getElementById('fb-char-count').textContent = textarea.value.length;
+  }
+
+  function selectTag(el) {
+    document.querySelectorAll('.fb-tag').forEach(function(t) {
+      t.classList.remove('active');
+    });
+    el.classList.add('active');
+  }
+
+  function rateStar(n) {
+    selectedStar = n;
+    var labels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+    document.querySelectorAll('.fb-star').forEach(function(s, i) {
+      s.classList.toggle('active', i < n);
+    });
+    document.getElementById('fb-star-label').textContent = labels[n];
+  }
+
+  function escapeHtml(text) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(text));
+    return div.innerHTML;
+  }
+
+  function clearFeedback() {
+    document.getElementById('fb-name').value = '';
+    document.getElementById('fb-branch').value = '';
+    document.getElementById('fb-message').value = '';
+    document.getElementById('fb-word-count').textContent = '0';
+    document.getElementById('fb-char-count').textContent = '0';
+    selectedStar = 0;
+    document.querySelectorAll('.fb-star').forEach(function(s) {
+      s.classList.remove('active');
+    });
+    document.getElementById('fb-star-label').textContent = '';
+    document.querySelectorAll('.fb-tag').forEach(function(t, i) {
+      t.classList.toggle('active', i === 0);
+    });
+    var success = document.getElementById('fb-success');
+    if (success) success.style.display = 'none';
+  }
+
+  function submitFeedback() {
+    var message = document.getElementById('fb-message').value.trim();
+    if (!message) {
+      alert('Please write your feedback before submitting.');
+      return;
+    }
+
+    var nameVal  = document.getElementById('fb-name').value.trim() || 'Anonymous';
+    var branch   = document.getElementById('fb-branch').value || '';
+    var activeTag = document.querySelector('.fb-tag.active');
+    var tag      = activeTag ? activeTag.textContent.trim() : 'Suggestion';
+    var stars    = selectedStar;
+    var starStr  = stars > 0 ? '★'.repeat(stars) + '☆'.repeat(5 - stars) : '';
+    var now      = new Date();
+    var dateStr  = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    var wall  = document.getElementById('feedback-wall');
+    var empty = wall.querySelector('.fb-empty');
+    if (empty) empty.remove();
+
+    var post = document.createElement('div');
+    post.className = 'fb-post';
+    post.innerHTML =
+      '<div class="fb-post-meta">' +
+        '<span class="fb-post-name">' + escapeHtml(nameVal) + '</span>' +
+        (branch ? '<span class="fb-post-branch">' + escapeHtml(branch) + '</span>' : '') +
+        '<span class="fb-post-tag">' + escapeHtml(tag) + '</span>' +
+        (starStr ? '<span class="fb-post-stars">' + starStr + '</span>' : '') +
+      '</div>' +
+      '<div class="fb-post-text">' + escapeHtml(message) + '</div>' +
+      '<div class="fb-post-date">' + dateStr + '</div>';
+
+    wall.insertBefore(post, wall.firstChild);
+
+    var success = document.getElementById('fb-success');
+    success.style.display = 'block';
+    setTimeout(function() { success.style.display = 'none'; }, 4000);
+
+    clearFeedback();
+
+    setTimeout(function() {
+      wall.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
+  }
+
+  // ── Branch scroll ──
+  function scrollToBranch(branchId, pillId) {
+    document.querySelectorAll('.branch-pill').forEach(function(p) {
+      p.classList.remove('highlighted');
+    });
+    document.getElementById(pillId).classList.add('highlighted');
+    var target = document.getElementById(branchId);
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.classList.add('flash-highlight');
+    setTimeout(function() { target.classList.remove('flash-highlight'); }, 1800);
+    setTimeout(function() { document.getElementById(pillId).classList.remove('highlighted'); }, 2200);
+  }
+
+  // ── Navigation ──
+  function showPage(name, el) {
+    document.querySelectorAll('.page').forEach(function(p) {
+      p.classList.remove('active');
+    });
+    document.querySelectorAll('nav a').forEach(function(a) {
+      a.classList.remove('active');
+    });
+    document.getElementById('page-' + name).classList.add('active');
+    if (el) el.classList.add('active');
+    document.getElementById('main-nav').classList.remove('open');
+  }
+
+  function toggleMenu() {
+    document.getElementById('main-nav').classList.toggle('open');
+  }
+
+  // ── News ──
+  function goToNewsItem(index) {
+    showPage('news', document.getElementById('nav-news'));
+    setTimeout(function() {
+      var el = document.getElementById('news-' + index);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
+  }
+
+  // ── Slider ──
+  var currentSlide = 0;
+  var totalSlides = 3;
+  var SLIDE_INTERVAL = 20000;
+  var sliderTimer;
+
+  function updateSlider() {
+    var track = document.getElementById('sliderTrack');
+    track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+    document.querySelectorAll('.dot').forEach(function(d, i) {
+      d.classList.toggle('active', i === currentSlide);
+    });
+    document.querySelectorAll('.slide').forEach(function(s, i) {
+      s.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateSlider();
+    resetTimer();
+  }
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    updateSlider();
+    resetTimer();
+  }
+  function goToSlide(i) {
+    currentSlide = i;
+    updateSlider();
+    resetTimer();
+  }
+  function resetTimer() {
+    clearInterval(sliderTimer);
+    sliderTimer = setInterval(nextSlide, SLIDE_INTERVAL);
+  }
+  sliderTimer = setInterval(nextSlide, SLIDE_INTERVAL);
+</script>
+</body>
+</html>
